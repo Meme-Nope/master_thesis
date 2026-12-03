@@ -1,0 +1,13 @@
+# LaTeX の中間ファイル
+*.aux
+*.log
+*.toc
+*.lof
+*.lot
+*.out
+*.dvi
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz

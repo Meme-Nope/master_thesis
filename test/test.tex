@@ -1,0 +1,47 @@
+\documentclass[a4paper,11pt]{jsarticle}
+
+% 数式
+\usepackage{amsmath,amsfonts}
+
+% 画像
+\usepackage[dvipdfmx]{graphicx}
+
+\newcommand{\unit}[1]{\,\mathrm{ #1 }}
+
+\begin{document}
+
+\title{VSCodeでLaTeXの文書を書く}
+\author{Hueter}
+\date{\today}
+\maketitle
+
+\section{セクション}
+こんにちは
+\subsection{サブセクション}
+ここはサブセクションの中身です
+
+\begin{align}
+  x = \frac{-b \pm \sqrt{b ^{2} - ac}}{2}
+\end{align}
+
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.50\columnwidth]{image.png}
+  \caption{これは図}
+  \label{fig:img1}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{これは表}
+  \label{tab:table1}
+  \begin{tabular}{ccc} \hline
+  1列目 & 2列目 & 3列目 \\ \hline
+  1 & 2 & 3 \\
+  4 & 5 & 6 \\
+  \hline
+  \end{tabular}
+\end{table}
+
+\end{document}

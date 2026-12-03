@@ -1,0 +1,37 @@
+\documentclass[uplatex,dvipdfmx,a4paper,11pt]{jsreport}
+
+\input{preamble}
+
+% 一部の章だけビルドしたいときはコメントを外す（例：3章だけ）
+% \includeonly{chapters/03_data}
+
+\begin{document}
+
+% ---------- 前付け ----------
+\input{chapters/00_titlepage}
+\pagenumbering{roman}
+\input{chapters/00_abstract}
+\tableofcontents
+\listoffigures
+\listoftables
+
+% ---------- 本文 ----------
+\cleardoublepage
+\pagenumbering{arabic}
+\include{chapters/01_introduction}
+\include{chapters/02_related_work}
+\include{chapters/03_data}
+\include{chapters/04_pruning_comparison}
+\include{chapters/05_method}
+\include{chapters/06_evaluation}
+\include{chapters/07_discussion}
+\include{chapters/08_conclusion}
+
+% ---------- 後付け ----------
+\include{chapters/99_acknowledgments}
+
+% 参考文献：最初の \cite を書いたらコメントを外す
+% \bibliographystyle{junsrt}
+% \bibliography{references}
+
+\end{document}
