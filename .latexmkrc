@@ -8,7 +8,7 @@ $lualatex = 'lualatex %O -synctex=1 -interaction=nonstopmode %S';
 $xelatex = 'xelatex %O -no-pdf -synctex=1 -shell-escape -interaction=nonstopmode %S';
 # Biber, BibTeX のビルドコマンド
 $biber = 'biber %O --bblencoding=utf8 -u -U --output_safechars %B';
-$bibtex = 'upbibtex %O %B';
+$bibtex = 'bibtex %O %B';  # upbibtex は Device Guard でブロックされるため素の bibtex を使用
 # makeindex のビルドコマンド
 $makeindex = 'upmendex %O -o %D %S';
 # dvipdf のビルドコマンド
