@@ -21,7 +21,8 @@
 
 ## 2 関連研究・基礎知識
 ### 2.1 果樹の点群処理
-Botterill et al. (2017) ブドウ、Qiu et al. (2024) AppleQSM リンゴ。AppleQSMは果樹へのQSM適用の先行例として特に重要
+Botterill et al. (2017) ブドウ A Robot System for Pruning Grape Vines、Qiu et al. (2024) AppleQSM リンゴ。AppleQSMは果樹へのQSM適用の先行例として特に重要
+IDENTIFICATION OF PRUNING BRANCHES IN TALL 
 ### 2.2 和ナシの点群処理
 Morimoto / Lee et al.。Lee et al. (2023) はintensityによるワイヤー除去とDBSCANによる枝抽出を提案。本研究はワイヤー除去を踏襲し、枝抽出はQSMに置き換える
 ### 2.3 和ナシの剪定基準

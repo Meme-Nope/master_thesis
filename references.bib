@@ -51,3 +51,59 @@ author = {Jiaqi Li and Hao Sun and Gengchen Wu and Hu Xu and Shutian Tao and Wei
 keywords = {Pear tree pruning, 3D structure analysis, Shoot characters, Automated pruning},
 abstract = {The comprehensive understanding of the dormant pruning patterns in pear trees, along with the accurate identification of shoots suitable for pruning, is essential for implementing automated pruning and fruit production. Due to the complexity of tree architecture, previous descriptions of pruning strategies were qualitative summaries based on experience. In this study, we proposed a high-precision shoot extraction pipeline through point cloud alignment at different times, enabling a quantitative analysis of the pruning patterns. The structural parameters of 126 full bearing period pear trees, encompassing two cultivars and three architectures, were characterized, including the shoot number, single shoot angle and length, as well as shoot length density. The validation results demonstrated that the method attained an R2 of 0.82, 0.92, and 0.85 for shoot number, single shoot angle and length, respectively, with mean absolute error of 18.72, 6.08°, and 0.13 ​m. The findings indicate that tree architecture exerts a greater influence on pruning compared to cultivar, particularly in Cuiguan, where significant differences were observed across diverse tree architectures. The characters of the corresponding annual (one-year-old) shoots (AS) and pruned shoots (PS) exhibit similar distribution. The AS, constituted 78.62% of the PS number, and 94.90% of length of AS were pruned, indicating that dormant pruning in full bearing period pear tree primarily targets at the annual shoots, and the pruning of annual shoots is mainly by thinning. This study could help the automatic pruning system make pruning decisions and promotes the development of fine orchard management.}
 }
+
+@misc{maff_keiei2012,
+  author       = {{農林水産省}},
+  title        = {農業経営統計調査 平成24年営農類型別経営統計（個別経営，総合編） 確報 表21 日本なし作経営 全国（日本なし植栽面積規模別） 部門労働投下量},
+  year         = {2014},
+  howpublished = {\url{https://www.e-stat.go.jp/dbview?sid=0003101937}},
+  note         = {(参照 2026-12-08)},
+}
+@article{doi:10.34133/plantphenomics.0179,
+author = {Tian Qiu  and Tao Wang  and Tao Han  and Kaspar Kuehn  and Lailiang Cheng  and Cheng Meng  and Xiangtao Xu  and Kenong Xu  and Jiang Yu },
+title = {AppleQSM: Geometry-Based 3D Characterization of Apple Tree Architecture in Orchards},
+journal = {Plant Phenomics},
+volume = {6},
+number = {},
+pages = {0179},
+year = {2024},
+doi = {10.34133/plantphenomics.0179},
+URL = {https://spj.science.org/doi/abs/10.34133/plantphenomics.0179},
+eprint = {https://spj.science.org/doi/pdf/10.34133/plantphenomics.0179},
+abstract = {The architecture of apple trees plays a pivotal role in shaping their growth and fruit-bearing potential, forming the foundation for precision apple management. Traditionally, 2D imaging technologies were employed to delineate the architectural traits of apple trees, but their accuracy was hampered by occlusion and perspective ambiguities. This study aimed to surmount these constraints by devising a 3D geometry-based processing pipeline for apple tree structure segmentation and architectural trait characterization, utilizing point clouds collected by a terrestrial laser scanner (TLS). The pipeline consisted of four modules: (a) data preprocessing module, (b) tree instance segmentation module, (c) tree structure segmentation module, and (d) architectural trait extraction module. The developed pipeline was used to analyze 84 trees of two representative apple cultivars, characterizing architectural traits such as tree height, trunk diameter, branch count, branch diameter, and branch angle. Experimental results indicated that the established pipeline attained an R2 of 0.92 and 0.83, and a mean absolute error (MAE) of 6.1\&nbsp;cm and 4.71\&nbsp;mm for tree height and trunk diameter at the tree level, respectively. Additionally, at the branch level, it achieved an R2 of 0.77 and 0.69, and a MAE of 6.86\&nbsp;mm and 7.48° for branch diameter and angle, respectively. The accurate measurement of these architectural traits can enable precision management in high-density apple orchards and bolster phenotyping endeavors in breeding programs. Moreover, bottlenecks of 3D tree characterization in general were comprehensively analyzed to reveal future development.}}
+@article{https://doi.org/10.1002/rob.21680,
+author = {Botterill, Tom and Paulin, Scott and Green, Richard and Williams, Samuel and Lin, Jessica and Saxton, Valerie and Mills, Steven and Chen, XiaoQi and Corbett-Davies, Sam},
+title = {A Robot System for Pruning Grape Vines},
+journal = {Journal of Field Robotics},
+volume = {34},
+number = {6},
+pages = {1100-1122},
+doi = {https://doi.org/10.1002/rob.21680},
+url = {https://onlinelibrary.wiley.com/doi/abs/10.1002/rob.21680},
+eprint = {https://onlinelibrary.wiley.com/doi/pdf/10.1002/rob.21680},
+abstract = {This paper describes a robot system for the automatic pruning of grape vines. A mobile platform straddles the row of vines, and it images them with trinocular stereo cameras as it moves. A computer vision system builds a three-dimensional (3D) model of the vines, an artificial intelligence (AI) system decides which canes to prune, and a six degree-of-freedom robot arm makes the required cuts. The system is demonstrated cutting vines in the vineyard. The main contributions of this paper are the computer vision system that builds 3D vine models, and the test of the complete-integrated system. The vine models capture the structure of the plants so that the AI system can decide where to prune, and they are accurate enough that the robot arm can reach the required cuts. Vine models are reconstructed by matching features between images, triangulating feature matches to give a 3D model, then optimizing the model and the robot's trajectory jointly (incremental bundle adjustment). Trajectories are estimated online at 0.25 m/s, and they have errors below 1\% when modeling a 96 m row of 59 vines. Pruning each vine requires the robot arm to cut an average of 8.4 canes. A collision-free trajectory for the arm is planned in intervals of 1.5 s/vine with a rapidly exploring random tree motion planner. The total time to prune one vine is 2 min in field trials, which is similar to human pruners, and it could be greatly reduced with a faster arm. Trials also show that the long chain of interdependent components limits reliability. A commercially feasible pruning robot should stop and prune each vine in turn.},
+year = {2017}
+}
+@article{KARKEE2014127,
+title = {Identification of pruning branches in tall spindle apple trees for automated pruning},
+journal = {Computers and Electronics in Agriculture},
+volume = {103},
+pages = {127-135},
+year = {2014},
+issn = {0168-1699},
+doi = {https://doi.org/10.1016/j.compag.2014.02.013},
+url = {https://www.sciencedirect.com/science/article/pii/S016816991400060X},
+author = {Manoj Karkee and Bikram Adhikari and Suraj Amatya and Qin Zhang},
+keywords = {Apple tree pruning, Selective pruning, Pruning algorithm, Pruning branch identification, Machine vision, 3D camera},
+abstract = {Pruning is a labor intensive operation that constitutes a significant component of total apple production cost. As growers are adapting simpler, narrower, more accessible and productive (SNAP) tree architectures such as the tall spindle fruiting wall system, new opportunities have emerged to reduce pruning cost and labor through automated pruning. This work focused on identification of pruning branches on apple trees in a tall spindle architecture. A time-of-flight-of-light-based three dimensional (ToF 3D) camera was used to construct 3D skeletons of apple trees. Pruning branches were identified in the reconstructed trees using a simplified two-step pruning rule; (i) maintain specified branch spacing and (ii) maintain specified branch length. Performance of the algorithm was optimized using a training sample of 10 trees to achieve human worker’s pruning level. With a selected branch spacing (28cm) and branch length (20cm), the algorithm achieved 19.5% branch removal with the training dataset and 19.8% of branch removal with the validation dataset (10 trees) compared to 22% average branch removal by workers. Root Mean Square Deviation (RMSD) between human and algorithm in number of branches identified for pruning was 10% for the training dataset and 13% for the validation dataset. The algorithm and the human pruning resulted in similar average branch spacing. The algorithm maintained an average spacing of 35.7cm for validation set whereas the average spacing for three workers was 33.7cm. RMSD in branch spacing between the algorithm and the workers was found to be 13%. The algorithm removed 85% of long branches whereas the overlapping branch removal was only 69%. With some additional work to improve the performance in terms of overlapping branch removal, it is expected that this work will provide a good foundation for automated pruning of tall spindle apple trees in the future.}
+}
+
+@article{yamada1983,
+  author  = {山田 稔},
+  title   = {ナシ作技術の展開と経営発展に関する研究 ―千葉県のナシ生産を中心として―},
+  journal = {千葉大学園芸学部学術報告},
+  volume  = {32},
+  pages   = {81--91},
+  year    = {1983},
+  url     = {https://agriknowledge.affrc.go.jp/RN/2010291237},
+}
