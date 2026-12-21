@@ -14,25 +14,136 @@
 
 計測時の気象は,剪定前が晴れ,気温8.3℃,湿度23％,風速6.8m/s\cite{jma_chiba_20250110}で,剪定後が晴れ,気温16.1℃,湿度41％,風速4.4m/s\cite{jma_chiba_20250404}であった.なお，これらは千葉市の気象庁観測所（千葉）における12時の観測値であり，圃場で計測した値ではない．
 
-剪定前の計測では，風により細い徒長枝が大きく揺れ，点群に次の2つの問題が生じた．一方，剪定後は細い枝の多くが切除されて太い枝が主に残っており，風も剪定前より弱かったため，こうした影響は目視で確認する限り小さかった．
-% TODO: 剪定後の点群に色情報の欠落（3.2.2節）が生じていたかを確認し，必要なら上の文に反映する
+取得した点群には，次の2つの問題がみられた．1つ目は枝径の過大な記録であり，剪定前の点群で顕著であった．剪定後は細い枝の多くが切除されて太い枝が主に残っており，風も剪定前より弱かったため，この影響は目視で確認する限り小さかった．2つ目は色情報の欠落であり，剪定前後の両方の点群でみられた．
 
 \subsection{枝径の過大な記録}
 \label{sec:branch_inflation}
-既往研究によれば，秋月の徒長枝の周囲長は約4.62cm，すなわち直径は約1.5cmである\cite{kono_sugita_2014_tokyo_pear_water_sprout}．これに対し，剪定前の点群では徒長枝の直径が約5cmとなり，実際の3倍以上に膨らんで記録された．
-% TODO: 点群上の直径（約5cm）をどのように計測したかを書く（対象とした枝の本数，計測方法など）
-% TODO: 図を追加（膨らんだ枝の点群の断面など）
+既往研究によれば，秋月の徒長枝の周囲長は約4.62cm，すなわち直径は約1.5cmである\cite{kono_sugita_2014_tokyo_pear_water_sprout}．
+
+これに対し，点群上の徒長枝の直径を点群処理ソフトウェアCloudCompare\cite{cloudcompare}を用いて次の手順で確認した．まず，剪定前の点群から高さ（Z座標）2.20〜2.25mの範囲の点を切り出し，Z座標を0に揃えて水平面に投影したうえで真上から表示した（図\ref{fig:slice_overview}）．徒長枝は上向きに伸びるため，この切り出しにより各枝の横断面が点の塊として現れる．このうち10本の徒長枝の断面を選び，断面の点を囲む外接矩形の長辺の長さを直径として計測した（表\ref{tab:branch_diameter}）．その結果，点群上の徒長枝の直径は5.5〜13.9cm（平均9.7cm）であり，最も細いものでも実際の約3.7倍，平均では約6.5倍に膨らんで記録されていた．
+なお，直径が10cmを超えた断面（枝3，4，5，6，8）については，1本の枝が膨らんだものか，近接する複数の枝の断面が重なって1つの塊となったものかを，この切り出し断面からは区別できなかった．後者であれば，枝の膨らみによって近接する枝どうしが癒着していることを示しており，これは既往手法の適用時に各枝を分離できなかった要因と考えられる（\ref{sec:lee_result}節）．
+
+\begin{table}[htbp]
+  \centering
+  \caption{点群上で計測した徒長枝の直径（外接矩形の長辺，単位：cm）}
+  \label{tab:branch_diameter}
+  \begin{tabular}{*{11}{c}}
+    \toprule
+    枝 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+    \midrule
+    直径 & 6.8 & 9.2 & 11.4 & 11.1 & 13.9 & 10.1 & 9.1 & 12.7 & 7.5 & 5.5 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{slice_z220_overview.png}
+    \caption{全体}
+    \label{fig:slice_overview}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{slice_z220_zoom.png}
+    \caption{1本の徒長枝の断面の拡大}
+    \label{fig:slice_zoom}
+  \end{subfigure}
+  \caption{剪定前の点群から高さ2.20〜2.25mの範囲を切り出し，水平面に投影して真上から表示した図．黒い点の塊が徒長枝の横断面である．(b)は(a)中の1本の断面を拡大したものであり，図中の数値は断面の両端2点間の距離（単位：m）を示す．}
+  \label{fig:slice_z220}
+\end{figure}
+
 なお，本機の計測精度は±2cmであり\cite{kokyo_gs1}，枝の直径と同程度である．このため，枝の揺れに加えて，センサの計測精度も枝径の膨らみに影響している可能性がある．
 
 \subsection{色情報の欠落}
 \label{sec:rgb_failure}
-本機は付属のカメラにより，各点に色情報（RGB値）を付与できる．しかし，剪定前の計測では枝が揺れたことでLiDARとカメラの対応がずれ，ほとんどの点に，枝の色ではなく背景の青空と同じ水色が記録された．このため，本研究では色情報を枝の識別に用いることができない．
-% TODO: 図を追加（水色が記録された点群）
+本機は付属のカメラにより，各点に色情報（RGB値）を付与できる．しかし，剪定前後のいずれの点群でも，多くの枝の点に，枝の色ではなく背景の青空に近い水色が記録された．樹冠内部の太い部分では色が正しく記録されていた一方，上向きに伸びた枝では枝全体が，横向きに伸びた枝では先端部が水色となっていた（図\ref{fig:rgb_failure}）．
 
-\section{ワイヤ除去}
+% 側面図は横長（約2.5:1），上面図はほぼ正方形のため，各行で高さがそろうよう幅を .64 : .32 に配分
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{.64\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{cutout_before_rgb_front.png}
+    \caption{剪定前（側面）}
+    \label{fig:rgb_before_front}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{.32\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{cutout_before_rgb_top.png}
+    \caption{剪定前（上面）}
+    \label{fig:rgb_before_top}
+  \end{subfigure}
+
+  \medskip
+  \begin{subfigure}[b]{.64\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{cutout_after_rgb_front.png}
+    \caption{剪定後（側面）}
+    \label{fig:rgb_after_front}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{.32\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{cutout_after_rgb_top.png}
+    \caption{剪定後（上面）}
+    \label{fig:rgb_after_top}
+  \end{subfigure}
+  \caption{色情報を付与した剪定前後の点群．水色の点は，枝の色ではなく背景の空に近い色が記録された部分である．}
+  \label{fig:rgb_failure}
+\end{figure}
+
+原因としては，計測中の枝の揺れによってLiDARとカメラの対応がずれたことのほか，細い枝はカメラ画像上で占める画素が少なく，わずかな位置合わせのずれでも背景の色が付与されやすいといったハンドヘルド型スキャナの計測特性が考えられる．剪定の判断に関わる細い枝ほど色が正しく記録されないため，本研究では色情報を枝の識別に用いない．
+
+\section{架線の除去}
+\label{sec:wire_removal}
+取得した点群には供試樹のほかに，圃場のフェンスや隣接樹の枝など計測対象以外の物体も含まれていた．これらの多くはLiDAR360やCloudCompareを用いて手動で除去することができたが，樹の周囲に張られた架線は枝と同程度に細く，樹冠の内部を通っているために手動での除去は困難であった．
+
+LEEら\cite{lee2021}は，反射強度を用いてこの問題に対処した．反射強度とは，計測機器が照射したレーザー光が物体で反射して戻ってきたときの強さである．LEEらは，架線の反射強度が果樹よりも小さいことに着目し，反射強度が50以下の点を除去することで，架線の点の99.6％を除去した．
+
+しかし本研究の点群では，計測機器の違いによるためか点群全体の反射強度が小さく，同じ閾値で処理すると，図\ref{fig:wire_th50_top}，\ref{fig:wire_th50_front}に示すように，架線だけでなく樹体の大部分の点まで除去対象となった．
+そこで閾値を引き下げ，反射強度が0の点のみを除去した．
+% TODO（余裕があれば）: 閾値0の根拠を補強する調査．樹冠の外側を通り架線と明らかな区間を手動で切り出し，反射強度0の点の割合を求める（区間数・点数も記載）．比較用に主幹など明らかに枝の部分の割合も示す．
+%   本文案：「架線と判別できる点の反射強度を調べるため，樹冠の外側を通り，点群上でも架線であることが明らかな区間を手動で切り出した．この区間に含まれる点のうち，反射強度が0の点は○％であった．」
+
+ただし，本研究ではLEEらのように除去率を定量的に評価することはできなかった．LEEらは，架線に該当する点をすべて特定したうえで除去できた点の割合を求めている．これに対し本研究の点群では，\ref{sec:branch_inflation}節で述べたように枝が実際より太く記録されており，樹冠の内部では架線と枝の点が連続している．このため，個々の点が架線と枝のどちらに属するかを点単位で判定することができず，評価の基準となる正解データを作成できなかった．そこで，除去対象となる点を可視化し，目視で確認するにとどめた（図\ref{fig:wire_removal}）．反射強度が0の点（図\ref{fig:wire_th0_top}，\ref{fig:wire_th0_front}）は，上面では格子状に，側面では棚面の高さの水平線や斜めに張られた線として現れており，架線の形状とよく一致した．一方，樹体の点の大部分は除去対象とならなかった．ただし，樹冠の内部にも反射強度が0の点が点在しており，枝の点の一部も除去された可能性がある．
+
+% 上面図はほぼ正方形，側面図は横長（約2.8:1）のため，各行で高さがそろうよう幅を .36 : .60 に配分
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{.36\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{wire_th50_top.png}
+    \caption{閾値50（上面）}
+    \label{fig:wire_th50_top}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{.60\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{wire_th50_front.png}
+    \caption{閾値50（側面）}
+    \label{fig:wire_th50_front}
+  \end{subfigure}
+
+  \medskip
+  \begin{subfigure}[b]{.36\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{wire_th0_top.png}
+    \caption{閾値0（上面）}
+    \label{fig:wire_th0_top}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{.60\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{wire_th0_front.png}
+    \caption{閾値0（側面）}
+    \label{fig:wire_th0_front}
+  \end{subfigure}
+  \caption{反射強度の閾値による除去対象の違い．赤い点が除去対象（(a)(b)は反射強度0〜50，(c)(d)は反射強度0の点），黒い点が残る点である．}
+  \label{fig:wire_removal}
+\end{figure}
 
 \section{LEEらの手法の適用結果}
 \label{sec:lee_result}
+
 
 \section{2次元DBSCANによる枝分離の検証}
 
