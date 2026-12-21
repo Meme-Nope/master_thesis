@@ -7,3 +7,119 @@
 %   Kimら（2025）は枝径を主な基準として剪定対象の枝を判別している（\ref{sec:related_pear}節）．
 %   しかし本研究の点群では枝径が過大に記録される（\ref{sec:branch_inflation}節）ため，この基準を直接適用することは難しい．
 %   そこで本研究では，枝径に依存しない幾何特徴として仰角と枝長に着目する．
+\section{目的}
+\label{sec:method_purpose}
+\ref{chap:comparison}章では，剪定前後の点群の差分から剪定枝を抽出することを試みたが，側枝の切除と予備枝の誘引が同時に行われるため，差分は切除された枝を正確には反映しなかった．また，差分は剪定が終わった後にしか得られないため，剪定判断の材料とすることはできない．
+
+そこで本章では，剪定前の点群のみから，剪定時の扱いが異なる枝の種類を区別して抽出する手法を提案する．剪定の対象となりうる枝は，大きく徒長枝・発育枝・予備枝・骨格枝/側枝の4種類に分けられる．これらは枝の角度・長さ・年数などが異なり，剪定時の処理方法も異なる．本手法では，まずQSMにより点群から枝の骨格を抽出し（\ref{sec:qsm_skeleton}節），次に骨格の仰角と枝長に基づいて各枝を4種類に分類する（\ref{sec:classification}節）．最後に，骨格に付与したラベルを元の点群に戻す（\ref{sec:labeling}節）．手法の全体像を図\ref{fig:method_overview}に示す．
+
+\begin{figure}[tb]
+  \centering
+  % TODO: 手法の全体像の図を作成して差し替える
+  % 例：剪定前の点群 → ワイヤ除去（3章） → QSMによる骨格抽出 → 仰角・枝長による分類 → 点群へのラベル付与
+  \fbox{\parbox[c][4cm][c]{0.8\linewidth}{\centering （図：提案手法の全体像）}}
+  \caption{提案手法の全体像}
+  \label{fig:method_overview}
+\end{figure}
+
+\section{QSMによる骨格抽出}
+\label{sec:qsm_skeleton}
+\ref{chap:data}章で述べたように，剪定前の点群では枝の揺れにより枝径が実際の3倍以上に膨らんで記録されており，点の密度に基づくクラスタリングでは近接する枝どうしが癒着した（\ref{sec:lee_result}節）．そこで本研究では，点群を密度で分割するのではなく，樹の根元から枝の分岐を追跡して骨格を推定するQSM（Quantitative Structure Model，\ref{chap:related}章）を用いる．
+
+QSMは，樹木の点群を円柱の集合として表現するモデルである．代表的な手法であるTreeQSMでは，次の手順で樹木をモデル化する．
+% TODO: TreeQSM（Raumonen et al., 2013）の文献をreferences.bibに追加して引用する
+\begin{enumerate}
+  \item 点群を，半径数cm程度の小さな近傍集合（カバーセット）で覆う．
+  \item 樹の根元のカバーセットから，カバーセット間の隣接関係に沿った最短経路距離を求め，分岐を追跡することで，点群を枝ごとのセグメントに分割する．
+  \item 各セグメントに円柱を当てはめ，枝を円柱の連なりとして表現する．
+\end{enumerate}
+得られるQSMでは，各円柱について始点・軸方向・長さ・半径が，各枝について構成する円柱・親枝・分岐の次数が得られる．本研究では，枝径が過大に記録されているため円柱の半径は用いず，円柱の中心軸の連なりを枝の骨格として用いる．
+% TODO: 枝径が膨らんでいても中心軸の推定への影響は小さい，という主張の根拠を補う（実際の結果の図など）
+
+本研究では，TreeQSMのPython実装であるPyTLidarを用いた．
+% TODO: PyTLidarの文献（2025年，プレプリント）をreferences.bibに追加して引用する
+% TODO: PyTLidarのバージョンと，主なパラメータ（カバーセットの大きさ，円柱の長さなど）を表にまとめる
+% TODO: 入力に用いた点群（ワイヤ除去後か，ダウンサンプリングの有無など）を記載する
+% TODO: 図を追加（QSMで得られた骨格を点群に重ねて表示したもの）
+
+\section{仰角・枝長による枝の分類}
+\label{sec:classification}
+QSMで得られた各枝を，仰角と枝長に基づいて徒長枝・発育枝・予備枝・骨格枝/側枝の4種類に分類する．\ref{chap:related}章で述べたように，和ナシの剪定対象枝を判別した既往研究では枝径が主な基準とされているが，本研究の点群では枝径が過大に記録されるため，この基準を直接適用することは難しい．そこで本研究では，枝径に依存しない幾何特徴として仰角と枝長に着目した．
+
+\subsection{仰角と枝長の定義}
+QSMの$k$番目の枝について，基部の座標を$\boldsymbol{s}_k$，先端の座標を$\boldsymbol{e}_k$とする．枝の仰角$\phi_k$を，基部から先端へ向かうベクトルが水平面となす角として次式で定義する．
+\begin{equation}
+  \phi_k = \arcsin \frac{e_{k,z} - s_{k,z}}{\|\boldsymbol{e}_k - \boldsymbol{s}_k\|}
+  \label{eq:elevation}
+\end{equation}
+ここで，$e_{k,z}$，$s_{k,z}$はそれぞれ$\boldsymbol{e}_k$，$\boldsymbol{s}_k$のZ座標である．\ref{sec:registration}節で地面がZ=0となるように座標系を正規化しているため，Z軸は鉛直方向に一致する．また，枝長$L_k$を，枝を構成する円柱の長さの総和とする．
+% TODO: 実装と一致しているか確認する（仰角を基部—先端のベクトルで求めたか，円柱ごとの角度の平均で求めたか，など）
+
+\subsection{分類の規則}
+棚仕立ての和ナシ樹では，骨格枝・側枝は棚面に沿ってほぼ水平に伸びる．一方，徒長枝・発育枝は上向きに伸び，予備枝は斜めに伸びる．また，徒長枝は勢いよく伸びた長い枝である．
+% TODO: 徒長枝と発育枝の違い（長さで区別できること）について出典を追加する
+これらの特徴に基づき，仰角の閾値$\theta_1$，$\theta_2$（$\theta_1 < \theta_2$）と枝長の閾値$L_{\mathrm{th}}$を用いて，各枝を表\ref{tab:classification_rule}の規則で分類した．
+
+\begin{table}[tb]
+  \centering
+  \caption{仰角と枝長による枝の分類規則}
+  \label{tab:classification_rule}
+  % TODO: 閾値の値（θ1, θ2, L_th）とその決め方を記載する
+  % TODO: 徒長枝と発育枝を長さで分ける向きが正しいか確認する
+  \begin{tabular}{lcc}
+    \toprule
+    枝の種類 & 仰角$\phi_k$ & 枝長$L_k$ \\
+    \midrule
+    骨格枝/側枝 & $\phi_k < \theta_1$ & --- \\
+    予備枝 & $\theta_1 \leq \phi_k < \theta_2$ & --- \\
+    徒長枝 & $\phi_k \geq \theta_2$ & $L_k \geq L_{\mathrm{th}}$ \\
+    発育枝 & $\phi_k \geq \theta_2$ & $L_k < L_{\mathrm{th}}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+本研究では$\theta_1 = \text{（TODO）}^\circ$，$\theta_2 = \text{（TODO）}^\circ$，$L_{\mathrm{th}} = \text{（TODO）}\unit{cm}$とした．
+% TODO: 主幹や，棚面に達するまで斜めに立ち上がる主枝の基部の扱いを記載する（QSMの次数で除外したか，高さで除外したか，など）
+% TODO: 枝の年数は点群から直接は得られないことに触れるか検討する（7章で扱ってもよい）
+
+\section{点群へのラベル付与}
+\label{sec:labeling}
+\ref{sec:classification}節の分類は骨格（円柱の中心軸）に対して行われるため，元の点群の各点にはラベルが付いていない．そこで，骨格のラベルを点群に戻す．具体的には，点群の各点$\boldsymbol{p}_i$について，最も近い円柱の中心軸（線分）までの距離$r_i$を求め，$r_i$が閾値$r_{\mathrm{th}}$以下であれば，その円柱が属する枝のラベルを$\boldsymbol{p}_i$に付与した．$r_i$が$r_{\mathrm{th}}$を超える点にはラベルを付与しない．
+
+本研究では$r_{\mathrm{th}} = 5\unit{cm}$とした．点群上の枝の直径は約5cmであり（\ref{sec:branch_inflation}節），中心軸から枝の表面までの距離は約2.5cmである．これに本機の計測精度$\pm2\unit{cm}$（\ref{sec:branch_inflation}節）を考慮し，膨らんだ枝の点がおおむね含まれる値として$5\unit{cm}$を選んだ．
+% TODO: 上の根拠は案．実際に5cmとした理由と一致しているか確認する
+% TODO: ラベルを付与されなかった点の割合を記載する
+
+\section{結果}
+\label{sec:method_result}
+剪定前の点群に提案手法を適用した結果を図\ref{fig:classification_result}に，分類された枝の本数と総延長を表\ref{tab:classification_count}に示す．
+
+\begin{figure}[tb]
+  \centering
+  % TODO: 分類結果の図に差し替える（枝の種類ごとに色分けした点群，真上・真横からの視点など）
+  \fbox{\parbox[c][5cm][c]{0.8\linewidth}{\centering （図：枝の種類ごとに色分けした点群）}}
+  \caption{提案手法による枝の分類結果}
+  \label{fig:classification_result}
+\end{figure}
+
+\begin{table}[tb]
+  \centering
+  \caption{枝の種類ごとの本数と総延長}
+  \label{tab:classification_count}
+  % TODO: 値を記入する
+  \begin{tabular}{lrr}
+    \toprule
+    枝の種類 & 本数 & 総延長 [m] \\
+    \midrule
+    徒長枝 & --- & --- \\
+    発育枝 & --- & --- \\
+    予備枝 & --- & --- \\
+    骨格枝/側枝 & --- & --- \\
+    \midrule
+    計 & --- & --- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% TODO: 結果の概要を書く（目視で見て，近接する枝が分離できているか，各種類の枝がどこに分布しているか，など）
+% TODO: うまくいかなかった例（枝の途中で骨格が途切れる，隣の枝とつながる，など）があれば書く

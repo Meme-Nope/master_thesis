@@ -2,3 +2,102 @@
 \chapter{評価実験}
 \label{chap:eval}
 
+本章では，\ref{chap:method}章で提案した手法の分類精度を検証する．実データ（剪定前の点群）には各枝の種類の正解が付いていないため，まず正解の分かる模擬データを用いて定量的に評価し（\ref{sec:eval_synthetic}節），次に実データについて剪定後の点群と比較して定性的に評価する（\ref{sec:eval_real}節）．
+
+\section{模擬データによる検証}
+\label{sec:eval_synthetic}
+
+\subsection{模擬データの作成}
+% TODO: 用いた樹形生成モデル（\ref{chap:related}章）とその設定を記載する
+% TODO: 生成した樹の本数と，その樹形（棚仕立てではないこと）を記載する
+樹形生成モデル（\ref{chap:related}章）を用いて，各枝の骨格が既知である模擬的な樹の点群を作成した．なお，用いたモデルは棚仕立ての樹形を生成できないため，模擬データの樹形は棚仕立てではない．
+
+% 【案】実データの枝径の膨らみを再現するため，模擬点群にノイズを加えて評価する
+% TODO: ノイズを加えた場合は，その方法と大きさを記載する（例：各点に標準偏差σの正規ノイズを加える）
+
+各枝の正解ラベルは，既知の骨格に\ref{sec:classification}節の分類規則を適用して求めた．
+% TODO: 正解ラベルの決め方が上記と一致しているか確認する
+これにより，QSMによる骨格抽出と分類を合わせた処理が，正解の骨格に基づく分類をどの程度再現できるかを評価する．
+
+\subsection{評価指標}
+QSMで得られた各枝を，正解の骨格のうち最も重なりの大きい枝と対応付けた．
+% TODO: 対応付けの方法（骨格間の距離，点の重なりなど）を記載する
+そのうえで，枝の種類ごとに適合率（Precision），再現率（Recall），F値を次式で求めた．
+\begin{equation}
+  \mathrm{Precision} = \frac{TP}{TP + FP}, \quad
+  \mathrm{Recall} = \frac{TP}{TP + FN}, \quad
+  F = \frac{2 \cdot \mathrm{Precision} \cdot \mathrm{Recall}}{\mathrm{Precision} + \mathrm{Recall}}
+  \label{eq:prf}
+\end{equation}
+ここで，$TP$はその種類に正しく分類された枝の数，$FP$は他の種類の枝を誤ってその種類に分類した数，$FN$はその種類の枝を誤って他の種類に分類した数である．
+% TODO: 枝単位で評価するか，点単位で評価するかを決める
+
+\subsection{結果}
+模擬データに対する分類精度を表\ref{tab:synthetic_result}に示す．
+
+\begin{table}[tb]
+  \centering
+  \caption{模擬データに対する枝の種類ごとの分類精度}
+  \label{tab:synthetic_result}
+  % TODO: 値を記入する
+  \begin{tabular}{lrrr}
+    \toprule
+    枝の種類 & Precision & Recall & F値 \\
+    \midrule
+    徒長枝 & --- & --- & --- \\
+    発育枝 & --- & --- & --- \\
+    予備枝 & --- & --- & --- \\
+    骨格枝/側枝 & --- & --- & --- \\
+    \midrule
+    平均 & --- & --- & --- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% TODO: 結果の概要を書く（どの種類の精度が高く，どの種類が低かったか）
+% TODO: 混同行列を載せるか検討する（どの種類どうしを取り違えやすいかが分かる）
+
+\section{実データとの比較}
+\label{sec:eval_real}
+実データには正解ラベルがないため，剪定後の点群（\ref{chap:data}章）を参照して，分類結果を定性的に評価する．剪定では徒長枝の多くが切除される一方，骨格枝・側枝の多くは残される．したがって，分類結果が妥当であれば，徒長枝に分類された枝は剪定後の点群に存在せず，骨格枝/側枝に分類された枝は剪定後の点群にも存在すると期待される．
+% TODO: 「徒長枝の多くが切除される」「骨格枝・側枝の多くは残される」の出典を追加する
+
+そこで，\ref{sec:difference}節で求めた差分点を用いて，枝の種類ごとに，ラベルを付与された点のうち差分点である点の割合を求めた（表\ref{tab:real_diff_ratio}）．
+% 【案】上記の定量的な比較を行うかどうか決める．行わない場合は，図による目視の比較のみとする
+
+\begin{table}[tb]
+  \centering
+  \caption{枝の種類ごとの差分点の割合}
+  \label{tab:real_diff_ratio}
+  % TODO: 値を記入する
+  \begin{tabular}{lrrr}
+    \toprule
+    枝の種類 & ラベル付与点数 & 差分点数 & 差分点の割合 [\%] \\
+    \midrule
+    徒長枝 & --- & --- & --- \\
+    発育枝 & --- & --- & --- \\
+    予備枝 & --- & --- & --- \\
+    骨格枝/側枝 & --- & --- & --- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[tb]
+  \centering
+  % TODO: 分類結果と剪定後の点群を重ねた図に差し替える
+  \fbox{\parbox[c][5cm][c]{0.8\linewidth}{\centering （図：分類結果と剪定後の点群の重ね合わせ）}}
+  \caption{分類結果と剪定後の点群の比較}
+  \label{fig:real_comparison}
+\end{figure}
+
+分類結果と剪定後の点群を重ねたものを図\ref{fig:real_comparison}に示す．
+% TODO: 結果の概要を書く
+% 予備枝は剪定後に誘引されて位置が変わるため（4.5節），残されていても差分点として現れうる点に注意して解釈する
+
+\section{考察}
+\label{sec:eval_discussion}
+% TODO: 6.1節・6.2節の結果を踏まえて書く．以下は論点の候補
+% - 精度の低かった種類と，その原因（閾値付近の枝，QSMの骨格の途切れ・誤接続など）
+% - 模擬データと実データの違い（棚仕立てでない樹形，ノイズの大きさ）が評価に与える影響
+% - 閾値（θ1, θ2, L_th）を変えたときに結果がどの程度変わるか
+% - 予備枝の評価の難しさ（剪定後に誘引されて位置が変わるため，剪定後の点群との比較では評価しにくい）
