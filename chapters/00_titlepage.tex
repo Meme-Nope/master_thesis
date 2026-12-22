@@ -1,7 +1,59 @@
 % !TEX root = ../main.tex
-\title{LiDAR点群を用いた棚仕立て和ナシ樹における\
+% ===== 表紙に載せる情報（ここだけ書き換えればよい） =====
+% TODO: （　）内を正式名称に書き換える
+\newcommand*{\thesisType}{2026年度\quad 修士論文}
+\newcommand*{\thesisTitle}{LiDAR点群を用いた棚仕立て和ナシ樹における\\
   枝抽出と剪定対象枝分類}
-\author{（氏名）}
-\date{\today}
+\newcommand*{\thesisTitleEn}{}  % 英文タイトルが必要なら書く（空のままなら表示しない）
+\newcommand*{\thesisUniv}{中央大学大学院}
+\newcommand*{\thesisSchool}{理工学研究科}
+\newcommand*{\thesisMajor}{ビジネスデータサイエンス専攻}
+\newcommand*{\thesisID}{25N7100020I}
+\newcommand*{\thesisAuthor}{米野 峻平}
+\newcommand*{\thesisAdvisor}{樋口知之\ 教授}  % 職位（教授・准教授など）も合わせる
+\newcommand*{\thesisDate}{\today}  % 提出日が決まったら書き換える（例：2027年2月1日）
+
+% ===== 表紙のレイアウト =====
 \pagenumbering{Alph}  % 表紙のページ番号が本文と重複しないように
-\maketitle
+\begin{titlepage}
+  \centering
+  \vspace*{5mm}
+
+  {\large \thesisType\par}
+
+  \vspace{\stretch{1}}
+
+  % タイトル（上下を罫線で挟む）
+  \rule{\textwidth}{1pt}\par
+  \vspace{8mm}
+  {\LARGE\bfseries \linespread{1.4}\selectfont \thesisTitle\par}
+  \ifx\thesisTitleEn\empty\else
+    \vspace{6mm}
+    {\large \thesisTitleEn\par}
+  \fi
+  \vspace{8mm}
+  \rule{\textwidth}{1pt}\par
+
+  \vspace{\stretch{1.5}}
+
+  % 所属
+  {\large \linespread{1.6}\selectfont
+    \thesisUniv\par
+    \thesisSchool\quad \thesisMajor\par}
+
+  \vspace{15mm}
+
+  % 学籍番号・氏名・指導教員（項目名を左揃えで並べる）
+  {\large
+    \begin{tabular}{@{}l@{\hspace{3zw}}l@{}}
+      学籍番号 & \thesisID     \\[3mm]
+      氏　　名 & \thesisAuthor \\[3mm]
+      指導教員 & \thesisAdvisor
+    \end{tabular}\par}
+
+  \vspace{\stretch{1}}
+
+  {\large \thesisDate\par}
+
+  \vspace*{5mm}
+\end{titlepage}
